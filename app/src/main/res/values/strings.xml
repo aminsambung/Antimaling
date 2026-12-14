@@ -1,9 +1,3 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Suhu HP</string>
-    <string name="nama_widget">Widget Suhu HP</string>
-    <string name="deskripsi_widget">Menampilkan suhu HP dan CPU secara real-time</string>
-    <string name="tombol_segarkan">Segarkan Suhu</string>
-    <string name="nama_widget_bulat">Suhu HP (Bulat)</string>
-    <string name="deskripsi_widget_bulat">Widget suhu bulat seperti smartwatch</string>
+    <string name="app_name">Anti Maling</string>
 </resources>
