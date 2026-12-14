@@ -1,257 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:background="#1A1A1A"
-    android:padding="20dp">
+    android:layout_height="match_parent">
 
-    <!-- ===== TAMPILAN SMARTWATCH ===== -->
     <LinearLayout
-        android:layout_width="300dp"
-        android:layout_height="340dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:background="@drawable/latar_jam"
-        android:padding="18dp">
+        android:padding="24dp">
 
-        <!-- Tanggal -->
         <TextView
-            android:id="@+id/teksTanggal"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="RAB\n04/06"
-            android:textColor="#333333"
-            android:textSize="14sp"
+            android:text="Anti Maling"
+            android:textSize="22sp"
             android:textStyle="bold"
-            android:lineSpacingExtra="2dp"/>
+            android:layout_marginBottom="4dp" />
 
-        <!-- Jam Besar -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="end|center_vertical"
-            android:layout_marginTop="-45dp">
-
-            <TextView
-                android:id="@+id/teksJam"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="09"
-                android:textColor="#1A1A1A"
-                android:textSize="80sp"
-                android:textStyle="bold"
-                android:fontFamily="sans-serif-black"/>
-
-            <TextView
-                android:id="@+id/teksMenit"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="40"
-                android:textColor="#E67E22"
-                android:textSize="80sp"
-                android:textStyle="bold"
-                android:fontFamily="sans-serif-black"/>
-        </LinearLayout>
-
-        <!-- Suhu HP -->
-        <LinearLayout
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical"
-            android:layout_marginTop="10dp">
+            android:text="Saat HP dicolok charger di luar WiFi rumah, foto wajah pemegang HP dan lokasi otomatis dikirim ke email dan SMS."
+            android:textSize="13sp"
+            android:layout_marginBottom="20dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="🌡️"
-                android:textSize="18sp"/>
+        <TextView
+            android:text="Email pengirim (Gmail)"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <EditText
+            android:id="@+id/etEmailPengirim"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="textEmailAddress"
+            android:hint="contoh: akunkamu@gmail.com" />
 
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:layout_marginStart="8dp">
+        <TextView
+            android:text="App Password Gmail (16 karakter)"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+        <EditText
+            android:id="@+id/etAppPassword"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="textPassword" />
 
-                <TextView
-                    android:id="@+id/teksSuhuHp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="36.5°C"
-                    android:textColor="#333333"
-                    android:textSize="18sp"
-                    android:textStyle="bold"/>
+        <TextView
+            android:text="Email tujuan penerima laporan"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+        <EditText
+            android:id="@+id/etEmailTujuan"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="textEmailAddress" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="SUHU HP"
-                    android:textColor="#666666"
-                    android:textSize="10sp"/>
-            </LinearLayout>
-        </LinearLayout>
+        <TextView
+            android:text="Nomor SMS tujuan (orang tepercaya), contoh 0812xxxxxxx"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+        <EditText
+            android:id="@+id/etNomorSms"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="phone" />
 
-        <!-- Suhu CPU + Baterai -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="20dp"
-            android:gravity="center_vertical"
-            android:weightSum="2">
+        <TextView
+            android:text="Nama WiFi rumah (kosongkan kalau tidak mau dikecualikan)"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" />
+        <EditText
+            android:id="@+id/etSsidRumah"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" />
 
-            <!-- Suhu CPU -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
+        <Switch
+            android:id="@+id/switchAktif"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Aktifkan Proteksi"
+            android:layout_marginTop="20dp" />
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+        <Button
+            android:id="@+id/btnSimpan"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Simpan Pengaturan"
+            android:layout_marginTop="16dp" />
 
-                    <TextView
-                        android:id="@+id/teksSuhuCpu"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="42.0"
-                        android:textColor="#1A1A1A"
-                        android:textSize="20sp"
-                        android:textStyle="bold"/>
+        <Button
+            android:id="@+id/btnTes"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Tes Kirim Sekarang"
+            android:layout_marginTop="8dp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text=" 🔥"
-                        android:textSize="14sp"/>
-                </LinearLayout>
+        <Button
+            android:id="@+id/btnBaterai"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Minta Izin Bebas Optimasi Baterai"
+            android:layout_marginTop="8dp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="SUHU CPU"
-                    android:textColor="#666666"
-                    android:textSize="10sp"/>
-            </LinearLayout>
-
-            <!-- Baterai -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/teksBaterai"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="⚡ 50%"
-                    android:textColor="#1A1A1A"
-                    android:textSize="20sp"
-                    android:textStyle="bold"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="DAYA"
-                    android:textColor="#666666"
-                    android:textSize="10sp"/>
-            </LinearLayout>
-        </LinearLayout>
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textStyle="italic" />
 
     </LinearLayout>
-
-    <!-- Status Suhu -->
-    <TextView
-        android:id="@+id/teksStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="✅ Suhu Normal"
-        android:textColor="#4CAF50"
-        android:textSize="14sp"
-        android:textStyle="bold"
-        android:layout_marginTop="24dp"/>
-
-    <!-- ===== Pilih Model Widget ===== -->
-<TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:text="🎨 Pilih Model Widget"
-    android:textColor="#FFFFFF"
-    android:textSize="14sp"
-    android:textStyle="bold"
-    android:layout_marginTop="20dp"
-    android:layout_marginBottom="8dp"/>
-
-<LinearLayout
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:layout_marginBottom="16dp">
-
-    <Button
-        android:id="@+id/btnModelKotak"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="📦 Kotak"
-        android:backgroundTint="#2196F3"
-        android:layout_marginEnd="6dp"/>
-
-    <Button
-        android:id="@+id/btnModelBulat"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="⭕ Bulat"
-        android:backgroundTint="#9C27B0"
-        android:layout_marginEnd="6dp"/>
-
-    <Button
-        android:id="@+id/btnModelMinimal"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="✨ Minimal"
-        android:backgroundTint="#4CAF50"/>
-</LinearLayout>
-
-    <!-- Tombol Segarkan -->
-    <Button
-        android:id="@+id/tombolSegarkan"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="🔄 Segarkan Suhu"
-        android:backgroundTint="#2196F3"
-        android:layout_marginTop="16dp"/>
-
-    <!-- Tombol Pilih Gambar Widget -->
-  <Button
-    android:id="@+id/tombolPilihGambar"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:text="🖼️ Pilih Gambar Widget"
-    android:backgroundTint="#9C27B0"
-    android:layout_marginTop="12dp"/>
-
-<!-- Tombol Reset Gambar -->
-<Button
-    android:id="@+id/tombolResetGambar"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:text="❌ Reset ke Default"
-    android:backgroundTint="#607D8B"
-    android:layout_marginTop="8dp"/>
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Tambahkan widget ke layar utama\nuntuk lihat suhu real-time"
-        android:textColor="#888888"
-        android:textSize="12sp"
-        android:gravity="center"
-        android:layout_marginTop="24dp"/>
-
-</LinearLayout>
+</ScrollView>
